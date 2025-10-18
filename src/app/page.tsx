@@ -1,11 +1,10 @@
-import { Button } from "@/components/ui/button";
+import prisma from "@/lib/db";
 
-const page = () => {  
+const page = async () => {  
+  const users = await prisma.user.findMany();
   return (
   <div className="text-red-500 flex justify-center items-center h-screen text-2xl font-extrabold ">
-    <Button size={"lg"} variant={"destructive"}>
-      Test Button
-    </Button>
+    {JSON.stringify(users)}
   </div>
   )
 };
